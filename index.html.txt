@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- هذه الأسطر هي المسؤولة عن تثبيته كتطبيق على الآيفون -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TOPTEN10">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+    
+    <title>Top Ten Digital - نظام المبيعات</title>
+    
+    <style>
+        :root { --primary: #2c3e50; --secondary: #27ae60; --light: #ecf0f1; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--light); margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        .invoice { margin-top: 20px; padding: 15px; border: 1px dashed #7f8c8d; border-radius: 10px; display: none; }
+        @media print { .no-print { display: none; } .invoice { display: block; border: none; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>TOPTEN10 DIGITAL</h2>
+    
+    <div class="no-print">
+        <div class="form-group">
+            <label>اسم العميل:</label>
+            <input type="text" id="clientName" placeholder="أدخل اسم العميل">
+        </div>
+        <div class="form-group">
+            <label>نوع القطعة (ملابس):</label>
+            <select id="itemType">
+                <option value="قميص">قميص</option>
+                <option value="بنطلون">بنطلون</option>
+                <option value="فستان">فستان</option>
+                <option value="طقم متكامل">طقم متكامل</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>السعر (بالريال):</label>
+            <input type="number" id="price" placeholder="0.00">
+        </div>
+        <button onclick="generateInvoice()">إصدار فاتورة وحفظ</button>
+    </div>
+
+    <div id="invoiceSection" class="invoice">
+        <h3 style="text-align:center;">فاتورة مبيعات - Top Ten</h3>
+        <p><strong>التاريخ:</strong> <span id="invDate"></span></p>
+        <p><strong>العميل:</strong> <span id="invClient"></span></p>
+        <hr>
+        <p><strong>البيان:</strong> <span id="invItem"></span></p>
+        <p><strong>الإجمالي:</strong> <span id="invPrice"></span> ريال</p>
+        <hr>
+        <p style="text-align:center; font-size: 12px;">شكرًا لتعاملكم مع Top Ten Digital</p>
+        <button class="no-print" onclick="window.print()" style="background:#34495e;">طباعة أو حفظ PDF</button>
+    </div>
+</div>
+
+<script>
+    function generateInvoice() {
+        const name = document.getElementById('clientName').value;
+        const item = document.getElementById('itemType').value;
+        const price = document.getElementById('price').value;
+        
+        if(!name || !price) { alert('يرجى إكمال البيانات'); return; }
+
+        document.getElementById('invDate').innerText = new Date().toLocaleString('ar-YE');
+        document.getElementById('invClient').innerText = name;
+        document.getElementById('invItem').innerText = item;
+        document.getElementById('invPrice').innerText = price;
+        
+        document.getElementById('invoiceSection').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
